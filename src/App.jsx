@@ -1,28 +1,18 @@
-import { Routes, Route, Link } from "react-router-dom"
-import Home from "./pages/Home.jsx";
-import Projects from "./pages/Projects.jsx";
-
-import "./App.css"
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Projects from "./pages/projects";
+import Cart from "./pages/Cart";
 
 function App() {
   return (
-    <>
-      <nav className="navbar">
-        <div className="nav-container">
-          <div className="logo-text">Portfolio</div>
-          <ul className="nav-menu">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/projects">Projects</Link></li>
-          </ul>
-        </div>
-      </nav>
-
+    <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/cart" element={<Cart />} />
       </Routes>
-    </>
-  )
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
