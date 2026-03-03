@@ -4,7 +4,9 @@ import { AppContext } from "../context/AppContext";
 import ThemeToggle from "../components/ThemeToggle";
 
 function Home() {
-  const { state } = useContext(AppContext);
+  const context = useContext(AppContext);
+  console.log("Home context:", context);
+  const state = context?.state || { theme: "light" };
 
   return (
     <div

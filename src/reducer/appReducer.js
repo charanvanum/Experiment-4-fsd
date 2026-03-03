@@ -1,28 +1,24 @@
+// Basic reducer used by AppContext for theme toggling and cart management
+
 const appReducer = (state, action) => {
   switch (action.type) {
     case "TOGGLE_THEME":
       return {
         ...state,
-        theme: state.theme === "light" ? "dark" : "light"
+        theme: state.theme === "light" ? "dark" : "light",
       };
 
     case "ADD_TO_CART":
       return {
         ...state,
-        cart: [...state.cart, action.payload]
+        cart: [...state.cart, action.payload],
       };
 
     case "REMOVE_FROM_CART":
       return {
         ...state,
-        cart: state.cart.filter((_, index) => index !== action.payload)
+        cart: state.cart.filter((item) => item.id !== action.payload),
       };
-
-      case "TOGGLE_THEME":
-  return {
-    ...state,
-    theme: state.theme === "light" ? "dark" : "light"
-  };
 
     default:
       return state;

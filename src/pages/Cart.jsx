@@ -1,27 +1,37 @@
-import { useContext, useMemo } from "react";
-import { AppContext } from "../context/AppContext";
+import { useDispatch, useSelector } from "react-redux";
+import { addItem, removeItem } from "../slices/cartSlice";
+import { useMemo } from "react";
 
-function Cart() {
-  const { state, dispatch } = useContext(AppContext);
+const Cart = () => {
+  const dispatch = useDispatch();
+  const items = useSelector((state) => state.cart.items);
 
   const totalItems = useMemo(() => {
-    return state.cart.length;
-  }, [state.cart]);
+    return items.length;
+  }, [items]);
 
   return (
-    <div style={{ padding: "40px" }}>
+    <div>
       <h2>Cart Page</h2>
-      <h3>Total Items: {totalItems}</h3>
 
-      <button
-        onClick={() =>
-          dispatch({ type: "ADD_TO_CART", payload: "Item" })
-        }
-      >
+      <button onClick={() =>
+        dispatch(addItem({ id: Date.now(), name: "Product" }))
+      }>
         Add Item
       </button>
+
+      <h3>Total Items: {totalItems}</h3>
+
+      {items.map((item) => (
+        <div key={item.id}>
+          {item.name}
+          <button onClick={() => dispatch(removeItem(item.id))}>
+            Remove
+          </button>
+        </div>
+      ))}
     </div>
   );
-}
+};
 
 export default Cart;
